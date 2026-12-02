@@ -6,6 +6,7 @@ import flet as ft
 @ft.control
 class CalcButton(ft.Button):
     expand: int = field(default_factory=lambda: 1)
+    style: ft.ButtonStyle = field(default_factory=lambda: ft.ButtonStyle(padding=0))
 
 
 @ft.control
@@ -35,7 +36,7 @@ class ScActionButton(CalcButton):
 class CalculatorApp(ft.Container):
     def init(self):
         self.reset()
-        self.width = 350
+        self.width = 650
         self.bgcolor = ft.Colors.BLACK
         self.border_radius = ft.BorderRadius.all(20)
         self.padding = 20
