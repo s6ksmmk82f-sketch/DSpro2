@@ -25,6 +25,11 @@ class ExtraActionButton(CalcButton):
     bgcolor: ft.Colors = ft.Colors.BLUE_GREY_100
     color: ft.Colors = ft.Colors.BLACK
 
+@ft.control
+class ScActionButton(CalcButton):
+    bgcolor: ft.Colors = ft.Colors.BLUE_GREY_800
+    color: ft.Colors = ft.Colors.WHITE
+
 
 @ft.control
 class CalculatorApp(ft.Container):
@@ -42,8 +47,15 @@ class CalculatorApp(ft.Container):
                     controls=[self.result],
                     alignment=ft.MainAxisAlignment.END,
                 ),
+
                 ft.Row(
                     controls=[
+                        ScActionButton(content="(", on_click=self.button_clicked),
+                        ScActionButton(content=")", on_click=self.button_clicked),
+                        ScActionButton(content="mc", on_click=self.button_clicked),
+                        ScActionButton(content="m+", on_click=self.button_clicked),
+                        ScActionButton(content="m-", on_click=self.button_clicked),
+                        ScActionButton(content="mr", on_click=self.button_clicked),
                         ExtraActionButton(content="AC", on_click=self.button_clicked),
                         ExtraActionButton(content="+/-", on_click=self.button_clicked),
                         ExtraActionButton(content="%", on_click=self.button_clicked),
@@ -52,6 +64,12 @@ class CalculatorApp(ft.Container):
                 ),
                 ft.Row(
                     controls=[
+                        ScActionButton(content="2^nd", on_click=self.button_clicked),
+                        ScActionButton(content="x^2", on_click=self.button_clicked),
+                        ScActionButton(content="x^3", on_click=self.button_clicked),
+                        ScActionButton(content="x^y", on_click=self.button_clicked),
+                        ScActionButton(content="e^x", on_click=self.button_clicked),
+                        ScActionButton(content="10^x", on_click=self.button_clicked),
                         DigitButton(content="7", on_click=self.button_clicked),
                         DigitButton(content="8", on_click=self.button_clicked),
                         DigitButton(content="9", on_click=self.button_clicked),
@@ -60,6 +78,12 @@ class CalculatorApp(ft.Container):
                 ),
                 ft.Row(
                     controls=[
+                        ScActionButton(content="1/x", on_click=self.button_clicked),
+                        ScActionButton(content="2√x", on_click=self.button_clicked),
+                        ScActionButton(content="3√x", on_click=self.button_clicked),
+                        ScActionButton(content="y√x", on_click=self.button_clicked),
+                        ScActionButton(content="ln", on_click=self.button_clicked),
+                        ScActionButton(content="log10", on_click=self.button_clicked),
                         DigitButton(content="4", on_click=self.button_clicked),
                         DigitButton(content="5", on_click=self.button_clicked),
                         DigitButton(content="6", on_click=self.button_clicked),
@@ -68,6 +92,12 @@ class CalculatorApp(ft.Container):
                 ),
                 ft.Row(
                     controls=[
+                        ScActionButton(content="x!", on_click=self.button_clicked),
+                        ScActionButton(content="sin", on_click=self.button_clicked),
+                        ScActionButton(content="cos", on_click=self.button_clicked),
+                        ScActionButton(content="tan", on_click=self.button_clicked),
+                        ScActionButton(content="e", on_click=self.button_clicked),
+                        ScActionButton(content="EE", on_click=self.button_clicked),
                         DigitButton(content="1", on_click=self.button_clicked),
                         DigitButton(content="2", on_click=self.button_clicked),
                         DigitButton(content="3", on_click=self.button_clicked),
@@ -76,6 +106,12 @@ class CalculatorApp(ft.Container):
                 ),
                 ft.Row(
                     controls=[
+                        ScActionButton(content="Rand", on_click=self.button_clicked),
+                        ScActionButton(content="sinh", on_click=self.button_clicked),
+                        ScActionButton(content="cosh", on_click=self.button_clicked),
+                        ScActionButton(content="tanh", on_click=self.button_clicked),
+                        ScActionButton(content="π", on_click=self.button_clicked),
+                        ScActionButton(content="Rad", on_click=self.button_clicked),
                         DigitButton(
                             content="0", expand=2, on_click=self.button_clicked
                         ),
