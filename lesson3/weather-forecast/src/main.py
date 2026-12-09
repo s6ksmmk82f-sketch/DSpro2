@@ -1,26 +1,25 @@
+
 import flet as ft
+import requests
+
+AREA_URL = "https://www.jma.go.jp/bosai/common/const/area.json"
+
+
+def get_area_list():
+    response = requests.get(AREA_URL, timeout=10)
+    response.raise_for_status()
+    return response.json()
 
 
 def main(page: ft.Page):
-    counter = ft.Text("0", size=50, data=0)
+    page.title = "天気予報アプリ"
 
-    def increment_click(e: ft.Event[ft.FloatingActionButton]):
-        counter.data += 1
-        counter.value = str(counter.data)
+    data = get_area_list()
 
-    page.floating_action_button = ft.FloatingActionButton(
-        icon=ft.Icons.ADD, key="increment", on_click=increment_click
-    )
-    page.add(
-        ft.SafeArea(
-            expand=True,
-            content=ft.Container(
-                content=counter,
-                alignment=ft.Alignment.CENTER,
-            ),
+    for code, area in data["offices"].items():
+        page.add(
+            ft.Text(f"{area['name']}：{code}")
         )
-    )
-
 
 if __name__ == "__main__":
     ft.run(main)
