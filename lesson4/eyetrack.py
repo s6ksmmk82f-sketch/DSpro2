@@ -1,5 +1,5 @@
 import cv2
-import mediapipe as mp
+import lesson4.face_media as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
